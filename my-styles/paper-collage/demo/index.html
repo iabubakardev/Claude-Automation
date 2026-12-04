@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Paper Collage test</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="cv"></canvas>
+<script type="module">
+const m = await import('./film.js');
+window.DUR = m.DUR; window.EV = m.EV; window.TEXTS = () => [];
+window.render = t => m.render(t); window.READY = true;
+</script></body></html>

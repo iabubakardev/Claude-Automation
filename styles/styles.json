@@ -1,0 +1,111 @@
+{
+  "_doc": "Style catalog. Claude MUST show these to the user and ask which one before building any video. 'engine' is the default renderer; the user may override. Remotion styles are driven by the 'remotion' block (consumed by engines/remotion/src/styles.ts via timeline.json).",
+  "styles": [
+    {
+      "id": "documentary",
+      "name": "Documentary B-roll",
+      "description": "Full-screen stock footage/photos that change with what is being said, slow Ken Burns on stills, soft crossfades, clean lower captions.",
+      "best_for": "Narration, history, education, YouTube explainers",
+      "engine": "remotion",
+      "aspect": "16:9",
+      "assets": "stock video first, photos as fallback",
+      "remotion": { "captions": "lower", "transition": "crossfade", "kenBurns": true, "overlay": "vignette", "font": "Inter", "accent": "#FFD166", "letterbox": false, "grade": "none" }
+    },
+    {
+      "id": "cinematic",
+      "name": "Cinematic",
+      "description": "Letterboxed 2.39:1 bars, slow footage, warm film grade, minimal centered subtitles, long dissolves.",
+      "best_for": "Storytelling, motivational, trailers, travel",
+      "engine": "remotion",
+      "aspect": "16:9",
+      "assets": "stock video (moody, slow, aerial)",
+      "remotion": { "captions": "minimal", "transition": "crossfade", "kenBurns": true, "overlay": "grain", "font": "Playfair Display", "accent": "#E9C46A", "letterbox": true, "grade": "warm" }
+    },
+    {
+      "id": "shorts-captions",
+      "name": "Shorts / Reels (word-highlight captions)",
+      "description": "Vertical 9:16, fast cuts every 2-3s, big bold captions with the spoken word highlighted, punch-in zooms.",
+      "best_for": "TikTok, YouTube Shorts, Instagram Reels",
+      "engine": "remotion",
+      "aspect": "9:16",
+      "assets": "stock video, portrait orientation",
+      "remotion": { "captions": "word-highlight", "transition": "cut", "kenBurns": true, "overlay": "none", "font": "Montserrat", "accent": "#00F5D4", "letterbox": false, "grade": "punchy" }
+    },
+    {
+      "id": "podcast-audiogram",
+      "name": "Podcast Audiogram",
+      "description": "Cover image/background, animated audio waveform bars, title card and running captions.",
+      "best_for": "Podcast clips, interviews, voice notes",
+      "engine": "remotion",
+      "aspect": "1:1",
+      "assets": "1 cover/background image (stock or user-provided)",
+      "remotion": { "captions": "word-highlight", "transition": "cut", "kenBurns": false, "overlay": "waveform", "font": "Inter", "accent": "#F72585", "letterbox": false, "grade": "none" }
+    },
+    {
+      "id": "kinetic-typography",
+      "name": "Kinetic Typography",
+      "description": "No footage: the words themselves animate on screen in sync with the voice, bold color blocks, GSAP motion, emphasis on key words.",
+      "best_for": "Quotes, motivational, lyric videos, punchy promos",
+      "engine": "hyperframes",
+      "aspect": "16:9 or 9:16",
+      "assets": "none (optional icons/music)",
+      "hyperframes": { "example": "blank", "notes": "Per-word/phrase GSAP timelines keyed to transcript word timestamps; 2-3 color palette; emphasis words scaled/colored." }
+    },
+    {
+      "id": "explainer-motion",
+      "name": "Motion-Graphics Explainer",
+      "description": "Animated title cards, bullet points, icons, charts and stock clips in framed cards, all animated to the narration.",
+      "best_for": "Product, tech, business, tutorials, data stories",
+      "engine": "hyperframes",
+      "aspect": "16:9",
+      "assets": "icons, stock clips/photos, generated charts",
+      "hyperframes": { "example": "swiss-grid", "notes": "One section per scene; key phrase becomes on-screen title; numbers become animated counters/charts." }
+    },
+    {
+      "id": "slideshow-simple",
+      "name": "Simple Slideshow (fast, ffmpeg)",
+      "description": "Photos with Ken Burns zoom and crossfades, burned-in subtitles. Renders in seconds with ffmpeg only.",
+      "best_for": "Quick drafts, long audio, low-effort uploads",
+      "engine": "ffmpeg",
+      "aspect": "16:9",
+      "assets": "stock photos",
+      "ffmpeg": { "crossfade": 0.5, "zoom": 1.12, "subtitles": true }
+    },
+    {
+      "id": "illustrated-whiteboard",
+      "name": "Animated Whiteboard (everything drawn)",
+      "description": "Every idea is drawn in code and sketches itself on in sync with the voice: people with faces and poses, rooms, objects, charts, speech/thought bubbles. Black marker on white, red/blue accents.",
+      "best_for": "Psychology, self-improvement, education, storytelling explainers",
+      "engine": "hyperframes",
+      "aspect": "9:16 or 16:9",
+      "assets": "none - all drawn (tools/illus_actors.py)",
+      "illustrated": { "theme": "whiteboard" }
+    },
+    {
+      "id": "illustrated-flat",
+      "name": "Animated Flat Illustration (everything drawn)",
+      "description": "Same drawn scenes (people, homes, objects, charts) as colourful flat vector art with soft pastel backgrounds; items pop in with bounce, scenes slide.",
+      "best_for": "Explainer channels, kids/learning, product and lifestyle stories",
+      "engine": "hyperframes",
+      "aspect": "9:16 or 16:9",
+      "assets": "none - all drawn",
+      "illustrated": { "theme": "flat" }
+    },
+    {
+      "id": "illustrated-neon",
+      "name": "Animated Neon (everything drawn)",
+      "description": "Same drawn scenes as glowing neon outlines on a dark grid background; lines draw themselves on with glow.",
+      "best_for": "Tech, science, dark/cinematic topics, mystery",
+      "engine": "hyperframes",
+      "aspect": "9:16 or 16:9",
+      "assets": "none - all drawn",
+      "illustrated": { "theme": "neon" }
+    }
+  ],
+  "aspects": {
+    "16:9": { "width": 1920, "height": 1080, "orientation": "landscape" },
+    "9:16": { "width": 1080, "height": 1920, "orientation": "portrait" },
+    "1:1":  { "width": 1080, "height": 1080, "orientation": "square" },
+    "4:5":  { "width": 1080, "height": 1350, "orientation": "portrait" }
+  }
+}

@@ -1,0 +1,4 @@
+What-If Toon 3D demo ("The Snack Machine")
+Picture: drawn in code with three.js (MIT) and Lemo-Opuscar core/three/post.js (MIT).
+Music and sound effects: synthesised in code (numpy) with Lemo-Opuscar core/audio/sfx.py (MIT); no samples.
+Fonts: system fonts (Consolas, Segoe UI) for on-screen graphics.

@@ -1,0 +1,11 @@
+{
+ "slug": "paper-collage",
+ "en": "Paper Collage",
+ "cn": "纸片拼贴",
+ "based_on": "vintage-collage",
+ "borrows": ["halftone-dossier"],
+ "library_version": "8ca0dd8",
+ "created": "2026-11-28",
+ "line": "A modern editorial paper-collage explainer drawn entirely in code: torn colour sheets, cut-outs with white paper margins and halftone shading, tape, clippings, headline strips, ransom-note numbers and marker strokes, animated on twos.",
+ "line_cn": "全代码绘制的现代编辑风纸片拼贴：撕纸色块、带白边的半调剪纸、胶带、剪报、标题纸条、勒索信数字与马克笔，一拍二动画。"
+}

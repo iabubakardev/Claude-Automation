@@ -1,0 +1,10 @@
+# Install with:  .venv\Scripts\python.exe -m pip install -r requirements.txt
+faster-whisper>=1.2
+# Pinned: newer ctranslate2 builds (4.7+) are blocked by Windows Smart App Control on this PC (unsigned, no reputation yet).
+ctranslate2==4.6.0
+requests
+python-dotenv
+numpy
+# GPU (CUDA 12) runtime for faster-whisper:
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*

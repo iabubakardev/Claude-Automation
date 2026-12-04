@@ -1,0 +1,12 @@
+{
+ "slug": "whatif-toon",
+ "en": "What-If Toon 3D",
+ "cn": "假如卡通 3D",
+ "based_on": "brick-toy",
+ "borrows": ["pip-simulation"],
+ "library_version": "8ca0dd8",
+ "created": "2026-11-28",
+ "line": "A soft 3D cartoon 'what if' story: a calm second-person narrator, one literal shot per line, a crowd of round-headed kids, pink callout tags, DAY stamps and speech bubbles.",
+ "line_cn": "柔和 3D 卡通「假如」故事：第二人称旁白，一句一个镜头，一群圆头小孩，粉色标注、天数章与对话气泡。",
+ "reference": "D:/Automation/Claude Automation/reference/refrence.mp4"
+}

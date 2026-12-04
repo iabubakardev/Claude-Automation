@@ -1,0 +1,49 @@
+# --- secrets: never commit ---
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+*.pem
+*.key
+
+# --- installed environments (each person installs their own, see SETUP.md) ---
+.venv/
+**/.venv/
+node_modules/
+**/node_modules/
+__pycache__/
+*.pyc
+
+# --- engines that are their own git repos (cloned during setup, not stored here) ---
+engines/opuscar/
+engines/cinematic-skill/
+
+# --- your videos: voice recordings, renders, frames (big and private) ---
+projects/*/
+!projects/.gitkeep
+**/output/
+**/out/
+**/stills/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+
+# --- reference material from someone else's channel (don't redistribute) ---
+reference/*.mp4
+reference/_analysis/
+reference/_voice_previews/
+
+# --- logs, caches, OS junk ---
+*.log
+.cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- downloadable skills (reinstalled from GitHub, see SETUP.md); only our own make-video skill is kept ---
+.claude/skills/*
+!.claude/skills/make-video/
+.agents/
+agent/
