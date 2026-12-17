@@ -101,11 +101,11 @@ export function slip(g, text, x, y, { size = 72, font = FONT.head, color = PAL.i
 // ransom letters: one slip per character, rotating papers and fonts
 export function ransom(g, text, x, y, { size = 90, seed = 1, n = 1e9 } = {}) {
   const R = rng(seed), bgs = [PAL.cream, PAL.yellow, PAL.ink, PAL.red, '#ffffff', PAL.teal], fonts = [FONT.head, FONT.serif, FONT.type, FONT.body];
-  g.save(); g.font = `${size}px ${FONT.head}`; let cx = x - text.length * size * .4;
+  g.save(); g.font = `${size}px ${FONT.head}`; let cx = x - text.length * size * .43 + size * .43;
   [...text].forEach((ch, i) => {
     const bg = bgs[Math.floor(R() * bgs.length)], f = fonts[Math.floor(R() * fonts.length)], r = (R() - .5) * .25, dy = (R() - .5) * size * .15, sz = size * (.85 + R() * .3);
     if (i < n && ch !== ' ') slip(g, ch, cx, y + dy, { size: sz, font: f, bg, color: (bg === PAL.ink || bg === PAL.red || bg === PAL.teal) ? '#fff' : PAL.ink, rot: r, seed: seed + i, padX: .22, lift: .3 });
-    cx += size * (ch === "," ? .42 : .8);
+    cx += size * (ch === "," || ch === "." ? .55 : .86);
   });
   g.restore();
 }

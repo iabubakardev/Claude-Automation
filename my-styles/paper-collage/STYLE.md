@@ -9,11 +9,18 @@ A free, offline, code-drawn take on the editorial paper-collage explainer look (
 - **Everything is paper on a board**: no floating type, no gradients, no glows. Type always sits on its own slip.
 - **One idea per beat, said by one piece**: the piece the narrator names is the one that arrives, on the word.
 - **Cut-outs, not illustrations**: subjects are flat-colour shapes with halftone shading and a white cut margin, cast a paper shadow and sit on the board.
+- **Proper objects, never abstract shapes**: when the narrator says house, money, loan, rate or bank, the board shows a house, a dollar bill or cash brick, a contract, a padlock, a bank. Every subject must be recognisable at a glance (doors, windows, bills with portrait and corner values, coins with $). A plain circle, square or bar never stands in for a thing.
 Not Vintage Engraving Collage (no antique engravings or old-paper grade), not flat motion graphics (no vector UI animation, no smooth scaling), not photo realism.
 
 ## 2. Materials & rendering (`demo/collage.js`)
 - `sheet` torn colour paper with fibre fringe and grain; `cutout` + `place` baked sprites with white margin, cut edge and lift-dependent shadow; `halftone` dot shading inside any shape; `tape`; `clipping` (newsprint with halftone photo box and text rows); `slip` headline/typed strips; `ransom` one slip per character; `marker` circle / arrow / underline drawn on.
-- Subjects come from `demo/icons.js` (bicycle, skyline, person, car, bulb, coin, globe, clock, house, chart); add new ones in the same flat + halftone grammar.
+- Subjects come from `demo/icons.js` (`ICONS`, grouped in `OBJECT_LIST`; see `objects.jpg`, rebuilt from `demo/objects.html`):
+  - money: dollar, bills, cash (banded brick), cashpile, coin, coins (stacks), moneybag, piggy, wallet, card
+  - home: house, house2 (two-storey + garage), key (house keychain), forsale, sold, truck (moving), box, sofa, plant, hammer
+  - finance: padlock, padlockOpen, bank, scale, calculator, contract (mortgage, signed), receipt, chartUp, chartDown, arrowUp, arrowDown, percent, safe, shield, umbrella, hourglass, calendar, magnifier, tag, stamp
+  - office: briefcase, laptop, phone, clock, chart, bulb, globe · people: person, man, woman, banker, kid, family · places: skyline, car, bicycle
+  - Use: `place(g, cutout(k, ICONS[k].w, ICONS[k].h, ICONS[k].draw, { margin: 11, seed: k.length }), x, y, { rot, scale, lift })`. Numbers or labels on an object go on a `slip` taped over it.
+  - New subjects: same grammar (flat colour paper + `fs()` halftone shading, small real details that name the thing, helpers `rr`, `smooth`, `bill`, `coinStack`, `figure`). Faces: light halftone only (k ≈ .3).
 - Optional real photos (public domain, Wikimedia Commons) enter only as halftone clippings, credited.
 
 ## 3. Colour logic

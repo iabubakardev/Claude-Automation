@@ -24,6 +24,9 @@ visuals.json
       ] }
   ]
 }
+Optional top-level keys: "transition": "cut" (default: short fade to the paper) | "crossfade" (scenes overlap and
+dissolve with a small camera push), "lead": seconds a word-cued item starts before its word (default 0.08),
+"breathe": true (people idle-breathe), "vignette": true (soft paper vignette).
 Stage = 1000 x 1000 units, (0,0) top-left; item x,y = actor's bottom-centre. Scenes end where the next starts.
 In 9:16 the visible area is roughly x -87..1087, y -300..1040; keep text inside x 40..760 below y 650
 (TikTok's right-hand button rail) and below y ~60 at the top.
@@ -86,8 +89,9 @@ def norm(t: str) -> str:
 
 
 class Cues:
-    def __init__(self, words):
+    def __init__(self, words, lead=0.08):
         self.words = words
+        self.lead = lead
 
     def resolve(self, spec, s_start, s_end, default):
         if spec is None:
@@ -107,7 +111,7 @@ class Cues:
             if norm(w["text"]).startswith(target):
                 seen += 1
                 if seen == nth:
-                    return max(s_start, w["start"] - 0.08)
+                    return max(s_start, w["start"] - self.lead)
         print(f"  ! cue '{spec}' not found after {s_start:.1f}s; using scene start")
         return default
 
@@ -165,7 +169,9 @@ def main() -> None:
     ss, oy, cap_top = LAYOUT[orient]
     ox = (W - 1000 * ss) / 2
     clip = (-ox / ss, -oy / ss, W / ss, cap_top / ss)  # x, y, w, h in stage units: whole frame above captions
-    cues = Cues(tl["words"])
+    cues = Cues(tl["words"], float(vis.get("lead", 0.08)))
+    xfade = vis.get("transition") == "crossfade"
+    XF = 0.6  # crossfade overlap (s)
     scenes = sorted(vis["scenes"], key=lambda s: s["start"])
 
     clips_html, anims = [], []
@@ -180,6 +186,8 @@ def main() -> None:
             actor = it["actor"]
             kw = {k: v for k, v in it.items() if k not in {
                 "actor", "id", "x", "y", "scale", "rot", "flip", "at", "anim", "dur", "out", "move", "talk", "loop", "color"}}
+            if actor != "person" and "color" in it:  # label/tag/book colours; for people it is the shirt class below
+                kw["color"] = it["color"]
             body = render_actor(actor, **kw)
             if it.get("flip"):
                 body = f'<g transform="scale(-1,1)">{body}</g>'
@@ -238,6 +246,14 @@ def main() -> None:
                 anims.append(f'tl.to("{sel}", {{x: {dx:.1f}, y: {dy:.1f}, duration: {mv.get("dur", 0.8)}, '
                              f'ease: "power2.inOut"}}, {mt:.3f});')
             loop = it.get("loop")
+            if vis.get("breathe") and actor == "person" and not loop:
+                lt = entry_end + 0.05
+                span = s1 - lt - 0.2
+                if span > 2.0:
+                    reps = max(2, int(span / 1.6))
+                    reps -= reps % 2
+                    anims.append(f'tl.fromTo("{sel}", {{scaleY: 1, {org}}}, {{scaleY: 1.018, duration: 1.6, repeat: {reps - 1}, '
+                                 f'yoyo: true, ease: "sine.inOut", {org}}}, {lt:.3f});')
             if loop:
                 lt = entry_end + 0.05
                 span = max(0.0, s1 - lt - 0.3)
@@ -271,7 +287,10 @@ def main() -> None:
         if cam_props:
             anims.append(f'tl.fromTo("#cam{si}", {{{cam_props[0]}}}, {{{cam_props[1]}, duration: {dur:.2f}, ease: "none", '
                          f'transformOrigin: "50% 50%"}}, {s0:.3f});')
-        if si + 1 < len(scenes):
+        if si + 1 < len(scenes) and xfade:
+            anims.append(f'tl.to("#stage{si}", {{opacity: 0, x: -36, duration: {XF:.2f}, ease: "power2.inOut"}}, {s1 - 0.1:.3f});')
+            anims.append(f'tl.fromTo("#stage{si + 1}", {{x: 36}}, {{x: 0, duration: {XF + 0.2:.2f}, ease: "power2.out"}}, {s1 - 0.1:.3f});')
+        elif si + 1 < len(scenes):
             if th["exit"] == "slide":
                 anims.append(f'tl.to("#stage{si}", {{x: -140, opacity: 0, duration: 0.3, ease: "power2.in"}}, {s1 - 0.3:.3f});')
             else:
@@ -290,8 +309,13 @@ def main() -> None:
                f'<rect x="{cx:.0f}" y="{cy:.0f}" width="{cw:.0f}" height="{chh:.0f}"/></clipPath></defs>{grid}'
                f'<g id="stage{si}"><g transform="translate({ox:.1f},{oy}) scale({ss})"><g clip-path="url(#clip{si})">'
                f'<g id="cam{si}"{glow_attr}>{"".join(items_svg)}</g></g></g></g></svg>')
-        clips_html.append(f'<div id="sc{si}" class="clip scene" style="background:{bg}" data-start="{s0:.3f}" '
-                          f'data-duration="{dur:.3f}" data-track-index="1">{svg}</div>')
+        if xfade:
+            cdur = dur + (XF if si + 1 < len(scenes) else 0)
+            clips_html.append(f'<div id="sc{si}" class="clip scene" data-start="{s0:.3f}" '
+                              f'data-duration="{cdur:.3f}" data-track-index="{1 if si % 2 == 0 else 4}">{svg}</div>')
+        else:
+            clips_html.append(f'<div id="sc{si}" class="clip scene" style="background:{bg}" data-start="{s0:.3f}" '
+                              f'data-duration="{dur:.3f}" data-track-index="1">{svg}</div>')
 
     # captions: short phrases, current word highlighted
     caps = []
@@ -323,6 +347,11 @@ def main() -> None:
         cap_left, cap_box_w, cap_w, cap_size, cap_h = 60, W - 120, W - 160, 44, H - cap_top - 20
     else:
         cap_left, cap_box_w, cap_w, cap_size, cap_h = 0, W, int(W * 0.7), 44, H - cap_top - 30
+    vignette = ""
+    if vis.get("vignette"):
+        vignette = (f'      <div id="vignette" class="clip" data-start="0" data-duration="{D}" data-track-index="5" '
+                    f'style="pointer-events:none;background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, '
+                    f'rgba(60,50,30,0.10) 100%)"></div>')
     doc = f"""<!doctype html>
 <html lang="en" data-resolution="{"portrait" if orient == "tall" else orient}">
   <head>
@@ -347,6 +376,7 @@ def main() -> None:
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="{W}" data-height="{H}">
 {chr(10).join('      ' + c for c in clips_html)}
+{vignette}
 {chr(10).join('      ' + c for c in caps)}
       <audio id="voice" src="{tl['audio']}" data-start="0" data-duration="{D}" data-track-index="2" data-volume="1"></audio>
     </div>

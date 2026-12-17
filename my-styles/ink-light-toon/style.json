@@ -1,0 +1,14 @@
+{
+  "slug": "ink-light-toon",
+  "en": "Ink & Light Toon",
+  "cn": "墨线光影卡通",
+  "aliases": ["Ink and Light Toon", "ink-light-toon"],
+  "based_on": "scifi-toon",
+  "borrows": ["brick-toy"],
+  "library_version": "8ca0dd8",
+  "created": "2026-12-16",
+  "line": "Bold indigo ink and expressive cel-shaded characters in softly lit 3D sets, with every shot timed to its narrated action.",
+  "line_cn": "靛蓝线条与卡通角色融入柔光三维场景，镜头紧贴旁白节奏。",
+  "defaultAspect": "16:9",
+  "reference": "Et Si Tu pouvais choisir ta VITESSE chaque Matin _.mp4"
+}

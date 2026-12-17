@@ -258,7 +258,7 @@ def clock(label="", **_):
 
 def calendar(text="2006", **_):
     return R(-110, -220, 220, 220, 14, "k f-w") + R(-110, -220, 220, 56, 14, "k f-a") + \
-        P("M-60,-238 L-60,-200 M60,-238 L60,-200", "k") + T(0, -90, text, 70)
+        P("M-60,-238 L-60,-200 M60,-238 L60,-200", "k") + T(0, -90, text, min(70, int(250 / max(1, len(str(text))))))
 
 
 def clipboard(rows=4, **_):
@@ -275,7 +275,7 @@ def paper(title="", mark="", lines=5, **_):
     s = [P("M-90,0 L-90,-240 L50,-240 L90,-200 L90,0 Z", "k f-paper"), P("M50,-240 L50,-200 L90,-200", "k thin")]
     y0 = -200
     if title:
-        s.append(T(-10, -205, title, 38, "tx", weight="700"))
+        s.append(T(-10, -205, title, min(38, int(250 / max(1, len(str(title))))), "tx", weight="700"))  # fit 150-wide band
         y0 = -170
     for i in range(lines):
         y = y0 + i * 30

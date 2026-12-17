@@ -9,6 +9,8 @@ The user provides an audio file; Claude produces a complete video with assets sy
 
 **Paper Collage:** the user's second own style (Vox-like editorial paper collage, free and code-drawn; chosen over the paid AI `vox-director`). Follow `~/lemo-my-styles/paper-collage/STYLE.md`, engine in its `demo/` (`collage.js`, `icons.js`, `film.js` pattern). Working copy: `projects/collage-style/`.
 
+**Ink & Light Toon** (alias **Ink and Light Toon**, slug `ink-light-toon`) uses indigo-outlined characters in softly lit 3D environments. Load `my-styles/ink-light-toon/STYLE.md` when this style is named. The preset defines visual beats, transitions, and word-level narration synchronization.
+
 **Not usable here:** `cinematic-skill` (its skia-python DLL is blocked by Smart App Control; uninstalled, files kept in `engines/cinematic-skill/` for reference). Ollama (installed, `qwen3:8b`) is a text LLM only — no image/video generation.
 
 **Repo copies:** `my-styles/` holds the user's own Opuscar styles (whatif-toon, paper-collage); the live copies are in `~/lemo-my-styles/` — when a style is updated there, copy it back to `my-styles/`. `SETUP.md` is the new-PC install guide.
